@@ -37,6 +37,23 @@ CommonJS build of this package could not load it.
 - MUI peer range widened to `^7.3.11 || ^9.5.0` (built and tested on MUI 9.5).
 - `react-dnd` peer tightened from `^10` to `^16.0.1`.
 
+## Light and dark themes
+
+Formgen reads its palette from MUI's CSS variables theme first. Define `formgen` in each color scheme to make all Formgen surfaces follow MUI theme switching without remounting or component-specific CSS overrides:
+
+```ts
+const muiTheme = createTheme({
+  cssVariables: true,
+  formgen: lightFormgen, // Fallback when CSS variables are unavailable.
+  colorSchemes: {
+    light: { formgen: lightFormgen },
+    dark: { formgen: darkFormgen },
+  },
+});
+```
+
+The existing static `theme.formgen` configuration remains supported for applications that do not use MUI CSS variables.
+
 ## Development
 
 Developing as thirdparty refers to [app docs](./app/README.md)

@@ -1,5 +1,5 @@
 import { Theme } from '@mui/material';
-import { blue, green, grey, lightBlue } from '@mui/material/colors';
+import { blue, green, lightBlue } from '@mui/material/colors';
 import { CSSProperties } from 'react';
 import { DeepPartial } from './types';
 
@@ -27,6 +27,12 @@ export interface InjectFormgenTheme extends Theme {
   formgen: FormgenTheme;
 }
 
+export interface InjectFormgenCssVarsTheme {
+  vars: {
+    formgen: FormgenTheme;
+  };
+}
+
 export type InjectFormgenThemeOptions = DeepPartial<InjectFormgenTheme>;
 
 export const theme: FormgenTheme = {
@@ -35,7 +41,7 @@ export const theme: FormgenTheme = {
       active: blue[100],
       dragover: green[100],
       selected: lightBlue[100],
-      head: grey[300],
+      head: '#eaeff5',
     },
     border: {
       hover: lightBlue[100],
@@ -47,5 +53,8 @@ export const theme: FormgenTheme = {
   },
 };
 
-export const getFormgenTheme = (muiTheme: Theme): FormgenTheme =>
-  (muiTheme as InjectFormgenTheme).formgen ?? theme;
+export const getFormgenTheme = (muiTheme: Theme): FormgenTheme => {
+  const injectedTheme = muiTheme as Partial<InjectFormgenTheme & InjectFormgenCssVarsTheme>;
+  // MUI 的 CSS 变量主题会随 color scheme 切换，优先于静态 formgen 配置。
+  return injectedTheme.vars?.formgen ?? injectedTheme.formgen ?? theme;
+};

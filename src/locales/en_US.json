@@ -10,6 +10,7 @@
 
   "lib.title": "Form Library",
   "lib.baseElements": "Base Elements",
+  "lib.empty": "No options available",
 
   "lib.element.TextField": "Text Field",
   "lib.element.NumberField": "Number Field",
