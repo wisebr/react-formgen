@@ -16,6 +16,12 @@ export interface ElementLibProps {
 
 const Header = styled(ListItem)(({ theme }) => ({
   background: getFormgenTheme(theme).palette.background.head,
+  borderRadius: theme.shape.borderRadius,
+}));
+
+const Empty = styled(Typography)(({ theme }) => ({
+  padding: theme.spacing(1, 2),
+  color: theme.palette.text.secondary,
 }));
 
 const Library: React.FC<ElementLibProps> = ({ className, name, items, dragType }) => {
@@ -26,6 +32,7 @@ const Library: React.FC<ElementLibProps> = ({ className, name, items, dragType }
         <Typography variant="subtitle1">{getLocale(`lib.${name}`)}</Typography>
       </Header>
       <div>
+        {items.length === 0 && <Empty variant="body2">{getLocale('lib.empty')}</Empty>}
         {items.map((item) => (
           <LibraryItem key={item.id} data={item} dragType={dragType} />
         ))}
